@@ -12,7 +12,13 @@
             <h1 id="page-title">Zadania</h1>
             <p class="text-secondary mb-0">Znaleziono: @Model.TotalCount</p>
         </div>
+        <a asp-page="/Tasks/Create" class="btn btn-primary task-create-button">Dodaj zadanie</a>
     </div>
+
+    @if (TempData["StatusMessage"] is string statusMessage)
+    {
+        <div class="alert alert-success" role="status">@statusMessage</div>
+    }
 
     <form method="get" class="task-filters card card-body" role="search">
         <div class="filter-search">
@@ -75,6 +81,10 @@
                                 <dd>@priorityLabel</dd>
                             </div>
                         </dl>
+                        <div class="task-actions">
+                            <a asp-page="/Tasks/Edit" asp-route-id="@task.Id" class="btn btn-outline-primary">Edytuj</a>
+                            <a asp-page="/Tasks/Delete" asp-route-id="@task.Id" class="btn btn-outline-danger">Usuń</a>
+                        </div>
                     </div>
                 </article>
             }
@@ -85,13 +95,13 @@
             <nav class="task-pagination" aria-label="Stronicowanie listy zadań">
                 <a class="btn btn-outline-secondary @(Model.HasPreviousPage ? "" : "disabled")"
                    asp-page="/Index" asp-route-search="@Model.Search" asp-route-statusFilter="@Model.StatusFilter"
-                   asp-route-page="@(Model.Page - 1)" aria-label="Poprzednia strona" aria-disabled="@(!Model.HasPreviousPage)">
+                   asp-route-pageNumber="@(Model.PageNumber - 1)" aria-label="Poprzednia strona" aria-disabled="@(!Model.HasPreviousPage)">
                     Poprzednia
                 </a>
-                <span class="pagination-label">Strona @Model.Page z @Model.TotalPages</span>
+                <span class="pagination-label">Strona @Model.PageNumber z @Model.TotalPages</span>
                 <a class="btn btn-outline-secondary @(Model.HasNextPage ? "" : "disabled")"
                    asp-page="/Index" asp-route-search="@Model.Search" asp-route-statusFilter="@Model.StatusFilter"
-                   asp-route-page="@(Model.Page + 1)" aria-label="Następna strona" aria-disabled="@(!Model.HasNextPage)">
+                   asp-route-pageNumber="@(Model.PageNumber + 1)" aria-label="Następna strona" aria-disabled="@(!Model.HasNextPage)">
                     Następna
                 </a>
             </nav>

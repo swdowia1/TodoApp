@@ -17,13 +17,13 @@ public class IndexModel(TodoDbContext db) : PageModel
     public string StatusFilter { get; set; } = "all";
 
     [BindProperty(SupportsGet = true)]
-    public int Page { get; set; } = 1;
+    public int PageNumber { get; set; } = 1;
 
     public IReadOnlyList<TaskItem> Tasks { get; private set; } = [];
     public int TotalCount { get; private set; }
     public int TotalPages { get; private set; }
-    public bool HasPreviousPage => Page > 1;
-    public bool HasNextPage => Page < TotalPages;
+    public bool HasPreviousPage => PageNumber > 1;
+    public bool HasNextPage => PageNumber < TotalPages;
 
     public async Task OnGetAsync(CancellationToken cancellationToken)
     {
@@ -46,14 +46,14 @@ public class IndexModel(TodoDbContext db) : PageModel
 
         TotalCount = await query.CountAsync(cancellationToken);
         TotalPages = Math.Max(1, (int)Math.Ceiling(TotalCount / (double)PageSize));
-        Page = Math.Clamp(Page, 1, TotalPages);
+        PageNumber = Math.Clamp(PageNumber, 1, TotalPages);
 
         Tasks = await query
             .OrderBy(task => task.IsCompleted)
             .ThenBy(task => task.DueDate == null)
             .ThenBy(task => task.DueDate)
             .ThenByDescending(task => task.Id)
-            .Skip((Page - 1) * PageSize)
+            .Skip((PageNumber - 1) * PageSize)
             .Take(PageSize)
             .ToListAsync(cancellationToken);
     }

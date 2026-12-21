@@ -1,0 +1,18 @@
+@page "{id:int}"
+@model TodoApp.Pages.Tasks.DeleteModel
+@{
+    ViewData["Title"] = "Usuń zadanie";
+}
+
+<section class="task-page task-delete-page" aria-labelledby="page-title">
+    <p class="task-eyebrow">Potwierdzenie</p>
+    <h1 id="page-title">Usunąć zadanie?</h1>
+    <div class="card card-body task-delete-card">
+        <p>Czy na pewno usunąć to zadanie? Tej czynności nie można cofnąć.</p>
+        <h2 class="h5 task-delete-title">@Model.Task?.Title</h2>
+        <form method="post" class="task-form-actions">
+            <button type="submit" class="btn btn-danger">Tak, usuń zadanie</button>
+            <a asp-page="/Index" class="btn btn-outline-secondary">Anuluj</a>
+        </form>
+    </div>
+</section>

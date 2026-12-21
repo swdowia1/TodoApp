@@ -36,7 +36,18 @@ body {
 }
 
 .task-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .75rem;
   margin: 1.5rem 0;
+}
+
+.task-create-button,
+.task-actions .btn,
+.task-form-actions .btn {
+  min-height: 44px;
 }
 
 .task-eyebrow {
@@ -74,6 +85,69 @@ body {
 
 .task-card-body {
   padding: 1rem;
+}
+
+.task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1rem;
+  padding-top: .75rem;
+  border-top: 1px solid #e5e5e5;
+}
+
+.task-form-page,
+.task-delete-page {
+  max-width: 680px;
+}
+
+.task-form {
+  margin-top: 1rem;
+}
+
+.task-form .form-control,
+.task-form .form-select {
+  min-height: 46px;
+  font-size: 1rem;
+}
+
+.task-form textarea.form-control {
+  min-height: 8rem;
+}
+
+.task-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 .75rem;
+}
+
+.task-check-row {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding-left: 2rem;
+}
+
+.task-check-row .form-check-input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: -2rem;
+}
+
+.task-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.task-delete-card {
+  margin-top: 1rem;
+}
+
+.task-delete-title {
+  overflow-wrap: anywhere;
+  margin: 0 0 1.25rem;
 }
 
 .task-card-heading {
@@ -136,6 +210,10 @@ body {
 }
 
 @media (min-width: 576px) {
+  .task-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .task-filters {
     grid-template-columns: minmax(0, 1fr) minmax(9rem, .45fr) auto;
     align-items: end;
