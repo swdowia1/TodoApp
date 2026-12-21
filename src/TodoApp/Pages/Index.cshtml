@@ -1,0 +1,100 @@
+@page
+@model IndexModel
+@using TodoApp.Models
+@{
+    ViewData["Title"] = "Zadania";
+}
+
+<section class="task-page" aria-labelledby="page-title">
+    <div class="task-heading">
+        <div>
+            <p class="task-eyebrow">Twoja lista</p>
+            <h1 id="page-title">Zadania</h1>
+            <p class="text-secondary mb-0">Znaleziono: @Model.TotalCount</p>
+        </div>
+    </div>
+
+    <form method="get" class="task-filters card card-body" role="search">
+        <div class="filter-search">
+            <label asp-for="Search" class="form-label">Szukaj po tytule</label>
+            <input asp-for="Search" type="search" class="form-control" placeholder="Wpisz tytuł zadania" />
+        </div>
+        <div class="filter-status">
+            <label asp-for="StatusFilter" class="form-label">Status</label>
+            <select asp-for="StatusFilter" class="form-select">
+                <option value="all">Wszystkie</option>
+                <option value="active">Do zrobienia</option>
+                <option value="completed">Zrobione</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary filter-button">Filtruj</button>
+        @if (!string.IsNullOrWhiteSpace(Model.Search) || Model.StatusFilter != "all")
+        {
+            <a asp-page="/Index" class="btn btn-outline-secondary clear-filter">Wyczyść</a>
+        }
+    </form>
+
+    @if (Model.Tasks.Count == 0)
+    {
+        <div class="task-empty card card-body" role="status">
+            <h2 class="h5">Brak zadań</h2>
+            <p class="text-secondary mb-0">Nie znaleziono zadań pasujących do wybranych filtrów.</p>
+        </div>
+    }
+    else
+    {
+        <div class="task-list" aria-label="Lista zadań">
+            @foreach (var task in Model.Tasks)
+            {
+                var priorityLabel = task.Priority switch
+                {
+                    TaskPriority.High => "Wysoki",
+                    TaskPriority.Low => "Niski",
+                    _ => "Normalny"
+                };
+
+                <article class="task-card card">
+                    <div class="task-card-body">
+                        <div class="task-card-heading">
+                            <h2 class="task-title">@task.Title</h2>
+                            <span class="badge @(task.IsCompleted ? "text-bg-success" : "text-bg-primary")">
+                                @(task.IsCompleted ? "Zrobione" : "Do zrobienia")
+                            </span>
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(task.Description))
+                        {
+                            <p class="task-description">@task.Description</p>
+                        }
+                        <dl class="task-details">
+                            <div>
+                                <dt>Termin</dt>
+                                <dd>@(task.DueDate?.ToString("dd.MM.yyyy") ?? "Brak terminu")</dd>
+                            </div>
+                            <div>
+                                <dt>Priorytet</dt>
+                                <dd>@priorityLabel</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </article>
+            }
+        </div>
+
+        @if (Model.TotalPages > 1)
+        {
+            <nav class="task-pagination" aria-label="Stronicowanie listy zadań">
+                <a class="btn btn-outline-secondary @(Model.HasPreviousPage ? "" : "disabled")"
+                   asp-page="/Index" asp-route-search="@Model.Search" asp-route-statusFilter="@Model.StatusFilter"
+                   asp-route-page="@(Model.Page - 1)" aria-label="Poprzednia strona" aria-disabled="@(!Model.HasPreviousPage)">
+                    Poprzednia
+                </a>
+                <span class="pagination-label">Strona @Model.Page z @Model.TotalPages</span>
+                <a class="btn btn-outline-secondary @(Model.HasNextPage ? "" : "disabled")"
+                   asp-page="/Index" asp-route-search="@Model.Search" asp-route-statusFilter="@Model.StatusFilter"
+                   asp-route-page="@(Model.Page + 1)" aria-label="Następna strona" aria-disabled="@(!Model.HasNextPage)">
+                    Następna
+                </a>
+            </nav>
+        }
+    }
+</section>
