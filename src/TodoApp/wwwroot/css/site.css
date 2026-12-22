@@ -209,7 +209,107 @@ body {
   font-size: .9rem;
 }
 
+.quick-tasks {
+  width: min(100%, 680px);
+  margin: 1.5rem auto;
+}
+
+.quick-tasks h1 {
+  margin-bottom: 1rem;
+}
+
+.quick-task-add {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  padding: 1rem;
+  border: 1px solid #dee2e6;
+  border-radius: .75rem;
+  background: #fff;
+}
+
+.quick-task-input,
+.quick-task-input .form-control,
+.quick-task-add .btn {
+  width: 100%;
+}
+
+.quick-task-input .form-control,
+.quick-task-add .btn {
+  min-height: 46px;
+  font-size: 1rem;
+}
+
+.quick-task-list-title {
+  margin: 1.5rem 0 .75rem;
+}
+
+.quick-task-list {
+  display: grid;
+  gap: .6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quick-task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-width: 0;
+  padding: .8rem;
+  border: 1px solid #dee2e6;
+  border-radius: .75rem;
+  background: #fff;
+}
+
+.quick-task-info {
+  display: grid;
+  min-width: 0;
+  gap: .25rem;
+}
+
+.quick-task-title {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.quick-task-date {
+  color: #526170;
+  font-size: .875rem;
+}
+
+.quick-task-delete {
+  display: grid;
+  flex: 0 0 44px;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: .55rem;
+}
+
+.quick-task-delete svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
 @media (min-width: 576px) {
+  .quick-task-add {
+    flex-direction: row;
+    align-items: end;
+  }
+
+  .quick-task-add .btn {
+    width: auto;
+    min-width: 110px;
+  }
+
   .task-form-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

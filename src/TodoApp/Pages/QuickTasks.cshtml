@@ -1,0 +1,85 @@
+@page "/Szybkie-zadania"
+@model TodoApp.Pages.QuickTasksModel
+@{
+    ViewData["Title"] = "Szybkie zadania";
+}
+
+<section class="quick-tasks" aria-labelledby="page-title">
+    <h1 id="page-title">Szybkie zadania</h1>
+
+    @if (TempData["StatusMessage"] is string statusMessage)
+    {
+        <div class="alert alert-success" role="status">@statusMessage</div>
+    }
+
+    <form method="post" asp-page-handler="Add" class="quick-task-add">
+        <div class="quick-task-input">
+            <label asp-for="Input.Title" class="form-label">Nazwa zadania</label>
+            <input asp-for="Input.Title" class="form-control" maxlength="200" autocomplete="off" placeholder="Co trzeba zrobić?" />
+            <span asp-validation-for="Input.Title" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Dodaj</button>
+    </form>
+
+    <h2 class="h4 quick-task-list-title">Lista zadań</h2>
+    @if (Model.Tasks.Count == 0)
+    {
+        <p class="text-secondary">Lista jest pusta. Dodaj pierwsze zadanie.</p>
+    }
+    else
+    {
+        <ul class="quick-task-list">
+            @foreach (var task in Model.Tasks)
+            {
+                <li class="quick-task-row">
+                    <div class="quick-task-info">
+                        <span class="quick-task-title">@task.Title</span>
+                        <time class="quick-task-date" datetime="@task.ModifiedAt.ToString("O")">
+                            Dodano / zmieniono: @task.ModifiedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                        </time>
+                    </div>
+                    <button type="button" class="btn btn-outline-danger quick-task-delete"
+                            data-bs-toggle="modal" data-bs-target="#deleteTaskModal"
+                            data-task-id="@task.Id" data-task-title="@task.Title"
+                            aria-label="Usuń zadanie: @task.Title" title="Usuń zadanie">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3" />
+                        </svg>
+                    </button>
+                </li>
+            }
+        </ul>
+    }
+</section>
+
+<div class="modal fade" id="deleteTaskModal" tabindex="-1" aria-labelledby="deleteTaskModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="deleteTaskModalTitle">Usunąć zadanie?</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+            </div>
+            <div class="modal-body">
+                Czy na pewno chcesz usunąć „<strong id="deleteTaskTitle"></strong>”?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Anuluj</button>
+                <form method="post" asp-page-handler="Delete" class="m-0">
+                    <input type="hidden" name="id" id="deleteTaskId" />
+                    <button type="submit" class="btn btn-danger">Usuń zadanie</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById('deleteTaskModal').addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+            document.getElementById('deleteTaskId').value = button.getAttribute('data-task-id');
+            document.getElementById('deleteTaskTitle').textContent = button.getAttribute('data-task-title');
+        });
+    </script>
+}
