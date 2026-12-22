@@ -1,0 +1,1 @@
+﻿dotnet run --project src/TodoApp --urls http://0.0.0.0:5000

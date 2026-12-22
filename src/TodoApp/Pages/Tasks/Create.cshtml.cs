@@ -34,7 +34,8 @@ public class CreateModel(TodoDbContext db) : PageModel
             Description = NormalizeDescription(Input.Description),
             DueDate = Input.DueDate,
             Priority = Input.Priority,
-            IsCompleted = Input.IsCompleted
+            IsCompleted = Input.IsCompleted,
+            ModifiedAt = DateTime.UtcNow
         };
 
         db.Tasks.Add(task);

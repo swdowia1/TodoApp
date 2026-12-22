@@ -80,6 +80,10 @@
                                 <dt>Priorytet</dt>
                                 <dd>@priorityLabel</dd>
                             </div>
+                            <div>
+                                <dt>Ostatnia modyfikacja</dt>
+                                <dd><time datetime="@task.ModifiedAt.ToString("O")">@task.ModifiedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</time></dd>
+                            </div>
                         </dl>
                         <div class="task-actions">
                             <a asp-page="/Tasks/Edit" asp-route-id="@task.Id" class="btn btn-outline-primary">Edytuj</a>

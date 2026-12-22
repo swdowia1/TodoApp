@@ -55,6 +55,7 @@ public class EditModel(TodoDbContext db) : PageModel
         task.DueDate = Input.DueDate;
         task.Priority = Input.Priority;
         task.IsCompleted = Input.IsCompleted;
+        task.ModifiedAt = DateTime.UtcNow;
 
         await db.SaveChangesAsync(cancellationToken);
 

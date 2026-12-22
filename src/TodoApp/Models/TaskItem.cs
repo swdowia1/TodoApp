@@ -23,4 +23,6 @@ public class TaskItem
     public TaskPriority Priority { get; set; } = TaskPriority.Normal;
 
     public bool IsCompleted { get; set; }
+
+    public DateTime ModifiedAt { get; set; }
 }
